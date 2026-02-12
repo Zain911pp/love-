@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>يا قلب زين... هتبقي فالنتايني؟ 💞</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background: linear-gradient(135deg, #ff9a8b 0%, #ff6a88 50%, #ff99ac 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3.8rem;
+      margin: 0 15px 30px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      animation: pulse 2.5s infinite;
+    }
+    .buttons {
+      position: relative;
+      margin: 60px 0 40px;
+    }
+    button {
+      padding: 18px 55px;
+      font-size: 2.1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    #yesBtn {
+      background: #ff3366;
+      color: white;
+      margin: 0 70px;
+    }
+    #yesBtn:hover {
+      transform: scale(1.18);
+      background: #e91e63;
+      box-shadow: 0 18px 40px rgba(233,30,99,0.5);
+    }
+    #noBtn {
+      background: #455a64;
+      color: white;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #noBtn:hover {
+      background: #37474f;
+    }
+    .hearts-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2.8rem;
+      animation: floatDown linear infinite;
+      opacity: 0.85;
+    }
+    @keyframes floatDown {
+      0%   { transform: translateY(-15vh) rotate(0deg); }
+      100% { transform: translateY(115vh) rotate(1080deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.6rem; }
+      button { font-size: 1.7rem; padding: 14px 40px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="hearts-container" id="hearts"></div>
+
+  <h1>يا <span style="color:#ffeb3b;">قلب زين</span> 💖<br>هتبقي فالنتايني ولا إيه يا حياتي؟ 🥹</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">أيوة طبعًا يا روحي! 😍💍</button>
+    <button id="noBtn">لأ</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const heartsContainer = document.getElementById('hearts');
+
+    // الـ No مفش لا
+    document.addEventListener('mousemove', (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const distance = Math.hypot(mouseX - centerX, mouseY - centerY);
+
+      if (distance < 140) {
+        let escapeX = mouseX > centerX ? -180 : 180;
+        let escapeY = mouseY > centerY ? -180 : 180;
+        let newX = rect.left + escapeX + (Math.random() * 80 - 40);
+        let newY = rect.top + escapeY + (Math.random() * 80 - 40);
+
+        newX = Math.max(40, Math.min(window.innerWidth - 220, newX));
+        newY = Math.max(40, Math.min(window.innerHeight - 120, newY));
+
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+        noBtn.style.position = 'fixed';
+        noBtn.style.transform = 'none';
+      }
+    });
+
+    // رد لما تضغط أيوة
+    yesBtn.addEventListener('click', () => {
+      alert(" يا نور عيوني! 🥹💞\nده أحلى إجابة في الدنيا كلها\nبحبك أوي أوي يا حياتي... فالنتاين ده وباقي العمر معاكي 🌹😘");
+    });
+
+    // قلوب تتساقط
+    function spawnHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💗','💖','💕','❤️','💘'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 2 + 1.8) + 'rem';
+      heart.style.color = `hsl(${Math.random()*40 + 330}, 95%, 65%)`;
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(spawnHeart, 280);
+  </script>
+
+</body>
+</html>
